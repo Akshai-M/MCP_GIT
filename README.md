@@ -1,166 +1,36 @@
-# MCP_GIT
-
-MCP_GIT is a Next.js application that authenticates users with GitHub and stores their profile in a PostgreSQL database. It uses NextAuth.js for authentication and Tailwind CSS for the interface.
-
-## Features
-
-- GitHub OAuth sign-in and sign-out
-- Session management through NextAuth.js
-- Authenticated welcome view with the user's name, avatar, and email
-- PostgreSQL persistence for authenticated users
-- Tailwind CSS styling
-
-## Tech Stack
-
-- [Next.js 15](https://nextjs.org/) with the Pages Router
-- [React 19](https://react.dev/)
-- [NextAuth.js](https://next-auth.js.org/) with the GitHub provider
-- [PostgreSQL](https://www.postgresql.org/) through `pg`
-- [Tailwind CSS 4](https://tailwindcss.com/) through PostCSS
-
-## Prerequisites
-
-- Node.js 18.18 or newer
-- npm
-- A PostgreSQL database
-- A GitHub OAuth application
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Akshai-M/MCP_GIT.git
-cd MCP_GIT
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Create a GitHub OAuth application
-
-In GitHub, create a new OAuth App and configure:
-
-- **Homepage URL:** `http://localhost:3000`
-- **Authorization callback URL:** `http://localhost:3000/api/auth/callback/github`
-
-Record the generated **Client ID** and **Client Secret**.
-
-### 4. Create the database table
-
-Create a PostgreSQL database and run:
-
-```sql
-CREATE TABLE IF NOT EXISTS users (
-  id SERIAL PRIMARY KEY,
-  name TEXT,
-  email TEXT,
-  image TEXT,
-  provider TEXT NOT NULL,
-  provider_id TEXT NOT NULL,
-  UNIQUE (email, provider)
-);
-```
-
-### 5. Configure environment variables
-
-Create `.env.local` in the project root:
-
-```env
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE
-GITHUB_ID=your_github_oob_client_id
-GITHUB_SECRET=your_github_oob_client_secret
-NEXTAUTH_SECRET=your_random_secret
-NEXTAUTH_URL=http://localhost:3000
-```
-
-Generate a NextAuth secret with:
-
-```bash
-openssl rand -base64 32
-```
-
-### 6. Start the development server
+First, run the development server:
 
 ```bash
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), then select **Sign in with GitHub**.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Available Scripts
+You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Next.js development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run the configured Next.js lint task |
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Environment Variables
+## Learn More
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| `DATABASE_URL` | Yes | PostgreSQL connection string used by `lib/db.js` |
-| `GITHUB_ID` | Yes | GitHub OAuth application Client ID |
-| `GITHUB_SECRET` | Yes | GitHub OAuth application Client Secret |
-| `NEXTAUTH_SECRET` | Yes | Secret used to encrypt NextAuth tokens |
-| `NEXTAUTH_URL` | Production | Canonical application URL used by NextAuth |
+To learn more about Next.js, take a look at the following resources:
 
-## Authentication Flow
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-1. The sign-in page requests GitHub authentication through NextAuth.
-2. GitHub redirects the user to `/api/auth/callback/github`.
-3. NextAuth reads the GitHub profile and provider account ID.
-4. The sign-in callback checks for an existing user by email and provider.
-5. If no matching user exists, it inserts the profile into PostgreSQL.
-6. The UI displays the session user's name, avatar, and email.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-Authentication implementation: `pages/api/auth/[...nextauth].js`.
+## Deploy on Vercel
 
-## Project Structure
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-```text
-.
-├── lib/
-│   └── db.js                 # PostgreSQL connection pool
-├── pages/
-│   ├── api/auth/
-│   │   └── [...nextauth].js  # NextAuth GitHub configuration
-│   ├── _app.js               # Session provider and global styles
-│   ├── globals.css           # Tailwind CSS entry point
-│   └── index.js              # Sign-in and authenticated UI
-├── jsconfig.json
-├── next.config.mjs
-└── package.json
-```
-
-## Production Notes
-
-Before deploying:
-
-- Set `NEXTAUTH_URL` to the public application URL.
-- Configure the GitHub OAuth callback URL for the production domain.
-- Add all environment variables to the hosting platform.
-- Point `DATABASE_URL` to an accessible PostgreSQL instance.
-- Run `npm run build` and verify that the build succeeds.
-
-When using Vercel, the recommended callback URL format is:
-
-```text
-https://your-domain.example/api/auth/callback/github
-```
-
-## Security
-
-- Never commit `.env.local`, OAuth secrets, database credentials, or generated NextAuth secrets.
-- Use a strong, unique value for `NEXTAUTH_SECRET`.
-- Restrict the database user to the permissions required by this application.
-- Use HTTPS and the production callback URL outside local development.
-
-## License
-
-No license has been declared for this repository. Copyright remains with the repository owner unless a license is added.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
